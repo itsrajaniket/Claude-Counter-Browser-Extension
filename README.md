@@ -32,34 +32,53 @@ Claude's interface hides critical optimization metrics like context window usage
 
 ## 4. Core Features
 
-- ⭐ **Local Token Counting Pipeline:** Intercepts Claude's raw conversation tree JSON responses and parses them locally via a custom TokenCache and the `o200k_base` logic. Skips non-countable content (like `thinking` and `image` types) to provide a highly accurate context token approximation.
-- ⭐ **Context Cache Timer:** Automatically calculates the 5-minute cache lifespan from the last `assistant` message. Displays a real-time countdown so users know when their context gets dumped and becomes expensive to re-process.
-- **Native Usage Bars:** Spies on Claude's internal `message_limit` Server-Sent Events (SSE) and `/usage` endpoints to plot accurate 5-hour session and 7-day weekly usage limit bars. 
-- **Time-to-Reset Countdowns:** Calculates exact reset times from API payload timestamps and provides a rolling countdown (e.g., `resets in 2h 15m`).
-- **Seamless UI Engine:** Injects non-destructive, responsive UI elements (mini progress bars, hovering tooltips) by anchoring to existing Claude toolbar elements. 
-- **Privacy-Isolated Architecture:** Operates entirely locally. The extension never contacts external servers or telemetry; it simply "reads" the encrypted traffic between your browser and Claude.
-
+- ⭐ **Approximate Token Tracking:** Displays a real-time "~X tokens" count in the header for the current chat. Uses the local `o200k_base` logic to specifically count text and parseable logic while ignoring invisible "thinking" blocks, yielding a highly accurate count.
+- ⭐ **Cache Countdown Timer:** Automatically calculates the 5-minute Hot Cache window triggered after the last assistant response. Displays a live countdown ("cached for 4:32") so the user knows exactly how long they have to send follow-up questions at the significantly cheaper cached rate.
+- ⭐ **200K Context Warning Bar:** A miniature progress bar next to the token count indicating how close the user is to Claude's 200,000 token max context limit. Fades out gracefully behind the scenes if the limit reaches compaction thresholds.
+- **5-Hour Session Usage Bar:** Renders a color-coded progress bar directly in the toolbar indicating the percentage of the current 5-hour messaging limit consumed. Turns red (`#ce2029`) as a warning when utilization exceeds 90%.
+- **7-Day Weekly Usage Bar:** Renders an identical progress bar tracking the user's 7-day usage limits (if provided by the API), preventing surprise rate-limits for heavy users.
+- **Reset Timers & Time Window Markers:** Doesn't just show usage—it calculates exactly when the usage limit window resets (e.g., "resets in 2h 14m") and places a visual sliding marker on the progress bar showing where the user currently stands chronologically within that 5-hour/7-day window.
+- **Branch Navigation Support:** Seamlessly recalculates token counts and cache timers on the fly if a user navigates between different chat branches or edits previous prompts, acting inherently aware of conversational trees.
+- **Informative Tooltips:** Every UI element triggers a smart delay-tooltip explaining the specific metric (e.g., hovering the token counter explains that it is a generic tokenizer, hovering the usage bars explains the time-window logic).
+- **Zero-Flicker Native UX:** Hooks into the DOM using an optimized `MutationObserver`, ensuring UI elements load perfectly alongside Claude's own interface without aggressive network polling. Seamlessly responds to the user's Dark/Light mode theme toggle.
+- **Privacy-First Architecture:** Calculates all logic locally. Extracts required data by intercepting your browser's local network traffic to `claude.ai` without ever polling external or third-party servers.
 ---
 
 ## 5. Project Structure
 
 ```text
 claude-counter/
-├── manifest.json              # Extension permissions and configurations
-├── HOW_IT_WORKS.md            # Detailed architectural documentation
-├── src/
-│   ├── content/               # Isolated world scripts (UI, state, logic)
-│   │   ├── constants.js       # Global DOM selectors, constants, and theme colors
-│   │   ├── main.js            # Primary orchestrator for URL changes and polling
-│   │   ├── ui.js              # DOM manipulation, tooltips, and progress bars
-│   │   ├── tokens.js          # Token counting math and content filtering logic
-│   │   └── bridge-client.js   # Secure messaging client to talk to injected bridge
-│   ├── injected/              # Scripts injected into the main page context
-│   │   └── bridge.js          # Network/History fetch interceptor ("Monkey-patcher")
-│   ├── vendor/
-│   │   └── o200k_base.js      # Token dictionary library
-│   └── styles.css             # Extension-specific styling and CSS variables
-└── icons/                     # Extension icon assets
+├── HOW_IT_WORKS.md
+├── LICENSE
+├── manifest.json
+├── README.md
+├── THIRD_PARTY_NOTICES.md
+├── icons/
+│   ├── icon.png
+│   ├── icon16.png
+│   ├── icon32.png
+│   ├── icon48.png
+│   ├── icon96.png
+│   ├── icon128.png
+│   └── icon256.png
+├── META-INF/
+│   ├── cose.manifest
+│   ├── cose.sig
+│   ├── manifest.mf
+│   ├── mozilla.rsa
+│   └── mozilla.sf
+└── src/
+    ├── styles.css
+    ├── content/
+    │   ├── bridge-client.js
+    │   ├── constants.js
+    │   ├── main.js
+    │   ├── tokens.js
+    │   └── ui.js
+    ├── injected/
+    │   └── bridge.js
+    └── vendor/
+        └── o200k_base.js
 ```
 
 ### Key Folders & Files
@@ -102,4 +121,37 @@ This project utilizes several advanced DOM and Browser capabilities to safely by
 | **`crypto.subtle.digest`** | `src/content/tokens.js` | Utilizes the native Web Crypto API to generate SHA-256 hashes of message strings. Used to fingerprint chat bubbles in the `TokenCache` to avoid sluggish recalculation of thousands of tokens every time the tree updates. |
 
 ---
+
 **Disclaimer**: This project operates via DOM traversal and network interception; it may require updates if Anthropic alters internal API endpoints or UI class structures.
+
+---
+
+## 8. Installation
+
+**Chrome / Edge / Chromium**
+1. Download `claude-counter-0.4.2.zip` from the Releases page.
+2. Go to `chrome://extensions` and enable **Developer mode**.
+3. Drag and drop the zip file onto the page.
+
+**Firefox**
+1. Download `claude-counter-0.4.2.xpi` from the Releases page.
+2. Drag it into any Firefox window and click **Add**.
+
+**Userscript**
+1. Install the userscript directly from the `userscript/claude-counter.user.js` file using Tampermonkey or Violentmonkey.
+
+---
+
+## 9. Privacy & Security
+
+- **100% Local Processing**: All data, including your chat tokens, session limits, and usage history stays entirely local to your machine. 
+- **No External Servers**: The extension completely ignores external telemetry or tracking algorithms. It only interacts securely with the existing network connection between your browser and `claude.ai`.
+
+---
+
+## 10. Credits & License
+
+- Designed and developed by **Aniket Raj**.
+- Local token counting is powered by [gpt-tokenizer](https://github.com/niieani/gpt-tokenizer) (MIT License).
+
+This project is licensed under the **MIT License**. See the `LICENSE` file for more details.
