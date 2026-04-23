@@ -1,7 +1,7 @@
 (() => {
 	'use strict';
 
-	const CC = (globalThis.ClaudeCounter = globalThis.ClaudeCounter || {});
+	const CC = (globalThis.TokenTrackerForClaude = globalThis.TokenTrackerForClaude || {});
 
 	function formatSeconds(totalSeconds) {
 		const minutes = Math.floor(totalSeconds / 60);

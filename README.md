@@ -1,4 +1,4 @@
-# Claude Counter
+# Token Tracker for Claude
 
 ![Version](https://img.shields.io/badge/version-0.4.2-blue.svg)
 ![License](https://img.shields.io/badge/license-MIT-green.svg)
@@ -23,7 +23,7 @@ A minimal, privacy-first browser extension for Claude.ai that brings absolute tr
 
 ## 1. Project Overview
 
-Claude's interface hides critical optimization metrics like context window usage, message limits, and cache expiry. **Claude Counter** solves this by injecting a native-feeling UI directly into the chat header, providing real-time token tracking, exact 5-hour/7-day API usage bars, and countdowns for your 5-minute context cache. 
+Claude's interface hides critical optimization metrics like context window usage, message limits, and cache expiry. **Token Tracker for Claude** solves this by injecting a native-feeling UI directly into the chat header, providing real-time token tracking, exact 5-hour/7-day API usage bars, and countdowns for your 5-minute context cache. 
 
 **Value Proposition:** Take control of your Claude session by seeing exactly how many tokens you are burning, how much of your usage limit remains, and precisely when your context cache will expire.
 
@@ -68,7 +68,7 @@ Claude's interface hides critical optimization metrics like context window usage
 ## 5. Project Structure
 
 ```text
-claude-counter/
+token-tracker-for-claude/
 ├── HOW_IT_WORKS.md
 ├── LICENSE
 ├── manifest.json
@@ -150,16 +150,16 @@ This project utilizes several advanced DOM and Browser capabilities to safely by
 ## 8. Installation
 
 **Chrome / Edge / Chromium**
-1. Download `claude-counter-0.4.2.zip` from the Releases page.
+1. Download `token-tracker-for-claude-0.4.2.zip` from the Releases page.
 2. Go to `chrome://extensions` and enable **Developer mode**.
 3. Drag and drop the zip file onto the page.
 
 **Firefox**
-1. Download `claude-counter-0.4.2.xpi` from the Releases page.
+1. Download `token-tracker-for-claude-0.4.2.xpi` from the Releases page.
 2. Drag it into any Firefox window and click **Add**.
 
 **Userscript**
-1. Install the userscript directly from the `userscript/claude-counter.user.js` file using Tampermonkey or Violentmonkey.
+1. Install the userscript directly from the `userscript/token-tracker-for-claude.user.js` file using Tampermonkey or Violentmonkey.
 
 ---
 

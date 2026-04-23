@@ -1,7 +1,7 @@
 (() => {
 	'use strict';
 
-	const CC = (globalThis.ClaudeCounter = globalThis.ClaudeCounter || {});
+	const CC = (globalThis.TokenTrackerForClaude = globalThis.TokenTrackerForClaude || {});
 
 	function getRuntime() {
 		return globalThis.browser?.runtime || globalThis.chrome?.runtime || null;
@@ -19,7 +19,7 @@
 			window.addEventListener('message', (event) => {
 				if (event.source !== window) return;
 				const data = event.data;
-				if (!data || data.cc !== 'ClaudeCounter') return;
+				if (!data || data.cc !== 'TokenTrackerForClaude') return;
 
 				if (data.type === 'cc:response') {
 					const { requestId, ok, payload, error } = data;
@@ -62,7 +62,7 @@
 				this._pending.set(requestId, { resolve, reject, timeoutId });
 				window.postMessage(
 					{
-						cc: 'ClaudeCounter',
+						cc: 'TokenTrackerForClaude',
 						type: 'cc:request',
 						requestId,
 						kind,

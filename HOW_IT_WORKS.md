@@ -1,6 +1,6 @@
-# How Claude Counter Works (In Detail)
+# How Token Tracker for Claude Works (In Detail)
 
-This extension, **Claude Counter**, is a browser extension designed to enhance the Claude.ai user interface by adding useful metrics that aren't natively visible. Specifically, it shows:
+This extension, **Token Tracker for Claude**, is a browser extension designed to enhance the Claude.ai user interface by adding useful metrics that aren't natively visible. Specifically, it shows:
 1. **Approximate Token Count:** How many tokens your current conversation is using.
 2. **Cache Timer:** A countdown for how long your context is cached (cached messages are much cheaper/faster).
 3. **Usage Bars:** Progress bars for your 5-hour session limits and 7-day weekly usage, along with timers for when they reset.

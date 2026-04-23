@@ -1,7 +1,7 @@
 (() => {
 	'use strict';
 
-	const CC_MARKER = 'ClaudeCounter';
+	const CC_MARKER = 'TokenTrackerForClaude';
 
 	// Capture original fetch before anyone else can wrap it
 	const originalFetch = window.fetch;

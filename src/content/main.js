@@ -1,7 +1,7 @@
 (() => {
 	'use strict';
 
-	const CC = (globalThis.ClaudeCounter = globalThis.ClaudeCounter || {});
+	const CC = (globalThis.TokenTrackerForClaude = globalThis.TokenTrackerForClaude || {});
 	if (CC.__started) return;
 	CC.__started = true;
 
