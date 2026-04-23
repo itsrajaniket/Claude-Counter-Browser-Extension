@@ -34,7 +34,7 @@ Claude's interface hides critical optimization metrics like context window usage
 [Live Demo Link (Placeholder)](#)
 
 ### Previews
-![Dashboard View](./screenshot.png)
+![Dashboard View](./icons/project-claude.png)
 *(Replace/Add more screenshots as needed)*
 
 ---
