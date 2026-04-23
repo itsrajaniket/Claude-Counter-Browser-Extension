@@ -1,6 +1,27 @@
 # Claude Counter
 
+![Version](https://img.shields.io/badge/version-0.4.2-blue.svg)
+![License](https://img.shields.io/badge/license-MIT-green.svg)
+![Platform](https://img.shields.io/badge/platform-Chrome%20%7C%20Firefox%20%7C%20Edge-lightgrey.svg)
+
 A minimal, privacy-first browser extension for Claude.ai that brings absolute transparency to your token usage and rate limits. 
+
+## Table of Contents
+- [1. Project Overview](#1-project-overview)
+- [2. Live Demo & Visuals](#2-live-demo--visuals)
+- [3. Tech Stack & Choices](#3-tech-stack--choices)
+- [4. Core Features](#4-core-features)
+- [5. Project Structure](#5-project-structure)
+- [6. State Management & Data Flow](#6-state-management--data-flow)
+- [7. Browser APIs & Technical Highlights](#7-browser-apis--technical-highlights)
+- [8. Installation](#8-installation)
+- [9. Privacy & Security](#9-privacy--security)
+- [10. Credits & License](#10-credits--license)
+- [11. Contributing](#11-contributing)
+
+---
+
+## 1. Project Overview
 
 Claude's interface hides critical optimization metrics like context window usage, message limits, and cache expiry. **Claude Counter** solves this by injecting a native-feeling UI directly into the chat header, providing real-time token tracking, exact 5-hour/7-day API usage bars, and countdowns for your 5-minute context cache. 
 
@@ -155,3 +176,18 @@ This project utilizes several advanced DOM and Browser capabilities to safely by
 - Local token counting is powered by [gpt-tokenizer](https://github.com/niieani/gpt-tokenizer) (MIT License).
 
 This project is licensed under the **MIT License**. See the `LICENSE` file for more details.
+
+---
+
+## 11. Contributing
+
+Since this extension relies on the specific DOM structure and API responses of Claude.ai, community contributions are highly encouraged when Anthropic rolls out UI updates! 
+
+**Developer Setup:**
+1. Clone this repository locally.
+2. In Chrome, navigate to `chrome://extensions`.
+3. Enable **Developer mode** in the top right.
+4. Click **Load unpacked** and select the root directory of the project.
+5. Reload `claude.ai` to see your local changes take effect immediately.
+
+*Note: Please read `HOW_IT_WORKS.md` before making architectural changes to the Bridge client or `TokensCache`.*
